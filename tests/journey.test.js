@@ -50,7 +50,7 @@ test('目录校验真实连接、货型限制和静态标签冲突',()=>{
 
 test('初始货态、扩容样本和货票配置彼此独立',()=>{
   const fixtures=demoNetwork(100);
-  assert.equal(fixtures.shipments.size,107);
+  assert.equal(fixtures.shipments.size,108);
   assert.equal(fixtures.scans.get('C20001'),'fixture-1');
   assert.equal(fixtures.shipments.get('fixture-4').legs[0],'return-18');
   assert.notEqual(fixtures.digest,spec.digest);

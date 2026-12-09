@@ -1,26 +1,29 @@
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {assemble} from '../delivery/build.js';
-import {browser,exercise} from './workload.js';
+import {browser,exercise,exerciseReroute} from './workload.js';
 import {compare} from './compare.js';
 
 export async function verify(directory) {
   const manifests=[];
   const profiles=[];
+  const reroutes=[];
   await mkdir(directory,{recursive:true});
   const chromium=await browser();
   try {
     for (const mode of ['full','split']) {
       const output=join(directory,mode);
       manifests.push(await assemble(output,mode));
-      for (const load of ['desktop','slow']) profiles.push(await exercise(chromium,output,load));
+      for (const load of ['desktop','slow']) {
+        profiles.push(await exercise(chromium,output,load));
+        reroutes.push(await exerciseReroute(chromium,output,load));
+      }
     }
   } finally {
     await chromium.close();
   }
-  const result={manifests,profiles};
+  const result={manifests,profiles,reroutes};
   const filename=join(directory,'browser.json');
-  await writeFile(filename,JSON.stringify(result,null,2)+'\n');
   const comparisons=compare(manifests,profiles);
   result.comparisons=comparisons;
   await writeFile(filename,JSON.stringify(result,null,2)+'\n');
@@ -28,6 +31,9 @@ export async function verify(directory) {
   for (const row of comparisons) console.log(
     row.load+' · '+row.rows+' 票 · 实际首屏 '+row.baselineBytes+' → '+row.splitBytes+' B · 拆包队列 '+
     row.queueMs.toFixed(1)+' ms · 交接确认 '+row.confirmMs.toFixed(1)+' ms · CLS '+row.firstLayoutShift.toFixed(3));
-  console.log('重复竞争、双货件正式交接、出站凭证下载及重启恢复通过。证据 '+filename);
+  for (const row of reroutes) console.log(
+    row.mode+' · '+row.load+' · 改派候选 '+row.result.eligible+' 票 · 在途 '+row.result.airborneBefore+
+    ' 票 · 凭证 '+row.result.receipt+' · 通知接口字节 '+row.bytes+' B');
+  console.log('重复竞争、双货件正式交接、出站凭证下载、停班改派及重启恢复通过。证据 '+filename);
   return result;
 }

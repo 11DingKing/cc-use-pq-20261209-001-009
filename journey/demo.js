@@ -7,6 +7,7 @@ export function demoNetwork(extra=0) {
     {id:'cgo',label:'郑州货站',offset:480},
     {id:'lux',label:'卢森堡货站',offset:60},
     {id:'bud',label:'布达佩斯货站',offset:60},
+    {id:'fra',label:'法兰克福货站',offset:60},
   ];
   const legs=[
     {id:'west-21',from:'cgo',to:'lux',open:30,closes:160,arrival:570,lastReceive:635,
@@ -15,6 +16,10 @@ export function demoNetwork(extra=0) {
       kinds:['standard','priority']},
     {id:'return-18',from:'lux',to:'cgo',open:650,closes:755,arrival:1390,lastReceive:1460,
       kinds:['standard','cool','priority']},
+    {id:'west-22',from:'cgo',to:'fra',open:190,closes:285,arrival:620,lastReceive:700,
+      kinds:['standard','cool','priority']},
+    {id:'east-08',from:'fra',to:'bud',open:720,closes:800,arrival:940,lastReceive:1010,
+      kinds:['standard','priority']},
   ];
   const cargo=[
     {id:'lot-001',barcode:'C10001',title:'测量仪器箱',kind:'priority',pieces:4,legs:['west-21','east-07'],ref:'ref-a'},
@@ -24,6 +29,8 @@ export function demoNetwork(extra=0) {
     {id:'lot-005',barcode:'C10005',title:'纺织制品',kind:'standard',pieces:9,legs:['west-21','east-07'],ref:'ref-e'},
     {id:'lot-006',barcode:'C10006',title:'电子包装件',kind:'standard',pieces:5,legs:['west-21'],ref:'ref-f'},
     {id:'lot-007',barcode:'C10007',title:'返程展具',kind:'standard',pieces:6,legs:['return-18'],ref:'ref-g'},
+    {id:'lot-008',barcode:'C10008',title:'法兰克福中转配件',kind:'priority',pieces:5,
+      legs:['west-22','east-08'],ref:'ref-h'},
   ];
   for (let index=1;index<=extra;index++) {
     cargo.push({

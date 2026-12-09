@@ -1,0 +1,2113 @@
+{
+  "manifests": [
+    {
+      "mode": "full",
+      "entry": "overview-ec9a5219.js",
+      "css": "cargo-26d8ff85f42a2c0a.css",
+      "initial": [
+        "overview-ec9a5219.js"
+      ],
+      "initialGzip": 7953,
+      "totalGzip": 7953,
+      "assets": {
+        "cargo-26d8ff85f42a2c0a.css": {
+          "type": "text/css; charset=utf-8",
+          "bytes": 3043,
+          "gzip": 1260,
+          "br": 1031,
+          "sha256": "26d8ff85f42a2c0a47667e8d121613d0d6747ef35d2b7b679aaa40551bcc116e"
+        },
+        "overview-ec9a5219.js": {
+          "type": "text/javascript; charset=utf-8",
+          "bytes": 25628,
+          "gzip": 7953,
+          "br": 6732,
+          "sha256": "f4bb58dde492b80e2128c11c7db82576a31551f9871ce79aed59eeb591f76c98",
+          "imports": [],
+          "dynamic": [],
+          "modules": [
+            "dom.js",
+            "evidence.js",
+            "labels.js",
+            "overview.js",
+            "pending.js",
+            "scans.js"
+          ]
+        }
+      },
+      "id": "dc5e69a3ebcf46a9cabab470521b7e2c31d4e762c47f6d359c8533f333207ba5"
+    },
+    {
+      "mode": "split",
+      "entry": "overview-c6f3919e.js",
+      "css": "cargo-26d8ff85f42a2c0a.css",
+      "initial": [
+        "overview-c6f3919e.js"
+      ],
+      "initialGzip": 2778,
+      "totalGzip": 9513,
+      "assets": {
+        "cargo-26d8ff85f42a2c0a.css": {
+          "type": "text/css; charset=utf-8",
+          "bytes": 3043,
+          "gzip": 1260,
+          "br": 1031,
+          "sha256": "26d8ff85f42a2c0a47667e8d121613d0d6747ef35d2b7b679aaa40551bcc116e"
+        },
+        "overview-c6f3919e.js": {
+          "type": "text/javascript; charset=utf-8",
+          "bytes": 7174,
+          "gzip": 2778,
+          "br": 2333,
+          "sha256": "cf64f3eccec2d343b27ecac7161639e977090f7e0b9a289fe900f8f5f5eb5392",
+          "imports": [],
+          "dynamic": [
+            "scans-ba3aa1e3.js",
+            "evidence-287d6e2f.js"
+          ],
+          "modules": [
+            "dom.js",
+            "labels.js",
+            "overview.js"
+          ]
+        },
+        "scans-ba3aa1e3.js": {
+          "type": "text/javascript; charset=utf-8",
+          "bytes": 9692,
+          "gzip": 3612,
+          "br": 2985,
+          "sha256": "0f06dc00cd207b9b8f385ced2b148e3c2718c62484e33ef845f7086501afac0c",
+          "imports": [
+            "overview-c6f3919e.js"
+          ],
+          "dynamic": [],
+          "modules": [
+            "pending.js",
+            "scans.js"
+          ]
+        },
+        "evidence-287d6e2f.js": {
+          "type": "text/javascript; charset=utf-8",
+          "bytes": 9078,
+          "gzip": 3123,
+          "br": 2582,
+          "sha256": "4bebc23d983695ae8fcad7428dc815023128e3b3af2b150877b3c445ae7c9990",
+          "imports": [
+            "overview-c6f3919e.js"
+          ],
+          "dynamic": [],
+          "modules": [
+            "evidence.js"
+          ]
+        }
+      },
+      "id": "967a2d8df6392432e29badb141386db2e80192cadfdfbaf0e967b7cd298ca7e5"
+    }
+  ],
+  "profiles": [
+    {
+      "load": "desktop",
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "rows": 8,
+      "evidence": {
+        "phases": [
+          {
+            "name": "queue",
+            "start": 0,
+            "end": 97.30000000447035,
+            "elapsed": 97.30000000447035,
+            "transferred": 13143,
+            "files": [
+              "cargo-26d8ff85f42a2c0a.css",
+              "overview-ec9a5219.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/options",
+                "at": 53.70000000298023,
+                "end": 72.40000000596046,
+                "bytes": 1100,
+                "encoded": 800,
+                "decoded": 800
+              },
+              {
+                "path": "/api/queue",
+                "at": 73.70000000298023,
+                "end": 96.5,
+                "bytes": 1766,
+                "encoded": 1466,
+                "decoded": 1466
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "cargo",
+            "start": 127.70000000298023,
+            "end": 147.70000000298023,
+            "elapsed": 20,
+            "transferred": 942,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/cargo/lot-001",
+                "at": 127.90000000596046,
+                "end": 147,
+                "bytes": 942,
+                "encoded": 642,
+                "decoded": 642
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "desk",
+            "start": 510,
+            "end": 511.1000000014901,
+            "elapsed": 1.1000000014901161,
+            "transferred": 302,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/notices",
+                "at": 511,
+                "end": 528.6000000014901,
+                "bytes": 302,
+                "encoded": 2,
+                "decoded": 2
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "preview",
+            "start": 627.2000000029802,
+            "end": 647.3000000044703,
+            "elapsed": 20.100000001490116,
+            "transferred": 1196,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/preview",
+                "at": 627.5,
+                "end": 646.5,
+                "bytes": 1196,
+                "encoded": 896,
+                "decoded": 896
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "confirm",
+            "start": 676.9000000059605,
+            "end": 721.9000000059605,
+            "elapsed": 45,
+            "transferred": 2849,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/confirm",
+                "at": 677.2000000029802,
+                "end": 699.7000000029802,
+                "bytes": 1081,
+                "encoded": 781,
+                "decoded": 781
+              },
+              {
+                "path": "/api/queue",
+                "at": 700.5,
+                "end": 721.3000000044703,
+                "bytes": 1768,
+                "encoded": 1468,
+                "decoded": 1468
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "history",
+            "start": 860.4000000059605,
+            "end": 883.3000000044703,
+            "elapsed": 22.899999998509884,
+            "transferred": 371,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/custody",
+                "at": 860.9000000059605,
+                "end": 882.8000000044703,
+                "bytes": 371,
+                "encoded": 71,
+                "decoded": 71
+              }
+            ],
+            "blocking": 0
+          }
+        ],
+        "firstShift": 0.0027090576171875,
+        "tasks": [],
+        "resources": [
+          {
+            "path": "/assets/cargo-26d8ff85f42a2c0a.css",
+            "at": 24.30000000447035,
+            "end": 43,
+            "bytes": 1331,
+            "encoded": 1031,
+            "decoded": 3043
+          },
+          {
+            "path": "/assets/overview-ec9a5219.js",
+            "at": 24.400000005960464,
+            "end": 52.30000000447035,
+            "bytes": 7032,
+            "encoded": 6732,
+            "decoded": 25628
+          },
+          {
+            "path": "/api/options",
+            "at": 53.70000000298023,
+            "end": 72.40000000596046,
+            "bytes": 1100,
+            "encoded": 800,
+            "decoded": 800
+          },
+          {
+            "path": "/favicon.ico",
+            "at": 71.20000000298023,
+            "end": 89.40000000596046,
+            "bytes": 300,
+            "encoded": 0,
+            "decoded": 0
+          },
+          {
+            "path": "/api/queue",
+            "at": 73.70000000298023,
+            "end": 96.5,
+            "bytes": 1766,
+            "encoded": 1466,
+            "decoded": 1466
+          },
+          {
+            "path": "/api/cargo/lot-001",
+            "at": 127.90000000596046,
+            "end": 147,
+            "bytes": 942,
+            "encoded": 642,
+            "decoded": 642
+          },
+          {
+            "path": "/api/notices",
+            "at": 511,
+            "end": 528.6000000014901,
+            "bytes": 302,
+            "encoded": 2,
+            "decoded": 2
+          },
+          {
+            "path": "/api/preview",
+            "at": 627.5,
+            "end": 646.5,
+            "bytes": 1196,
+            "encoded": 896,
+            "decoded": 896
+          },
+          {
+            "path": "/api/confirm",
+            "at": 677.2000000029802,
+            "end": 699.7000000029802,
+            "bytes": 1081,
+            "encoded": 781,
+            "decoded": 781
+          },
+          {
+            "path": "/api/queue",
+            "at": 700.5,
+            "end": 721.3000000044703,
+            "bytes": 1768,
+            "encoded": 1468,
+            "decoded": 1468
+          },
+          {
+            "path": "/api/custody",
+            "at": 860.9000000059605,
+            "end": 882.8000000044703,
+            "bytes": 371,
+            "encoded": 71,
+            "decoded": 71
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "at": 914.8000000044703,
+            "end": 936,
+            "bytes": 1064,
+            "encoded": 764,
+            "decoded": 764
+          }
+        ],
+        "marks": {
+          "queue-ready": 97.30000000447035,
+          "detail-request": 127.70000000298023,
+          "detail-ready": 127.90000000596046,
+          "cargo-data-ready": 147.70000000298023,
+          "work-request": 510,
+          "work-ready": 511.1000000014901,
+          "preview-request": 627.2000000029802,
+          "preview-ready": 647.3000000044703,
+          "confirm-request": 676.9000000059605,
+          "confirm-ready": 721.9000000059605,
+          "records-request": 860.4000000059605,
+          "records-ready": 860.9000000059605,
+          "log-data-ready": 883.3000000044703
+        }
+      },
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/cargo/lot-001",
+          "method": "GET",
+          "status": 200,
+          "bytes": 642
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 896
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 781
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1468
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 409,
+          "bytes": 327
+        },
+        {
+          "path": "/api/custody/handoff-1.csv",
+          "method": "GET",
+          "status": 200,
+          "bytes": 396
+        },
+        {
+          "path": "/api/custody",
+          "method": "GET",
+          "status": 200,
+          "bytes": 71
+        },
+        {
+          "path": "/api/custody/handoff-1",
+          "method": "GET",
+          "status": 200,
+          "bytes": 764
+        }
+      ],
+      "recovered": "handoff-1",
+      "result": {
+        "confirmed": 2,
+        "laterRejected": "DRAFT_CHANGED",
+        "downloaded": true
+      }
+    },
+    {
+      "load": "slow",
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "rows": 98,
+      "evidence": {
+        "phases": [
+          {
+            "name": "queue",
+            "start": 0,
+            "end": 643.5,
+            "elapsed": 643.5,
+            "transferred": 29391,
+            "files": [
+              "cargo-26d8ff85f42a2c0a.css",
+              "overview-ec9a5219.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/options",
+                "at": 291,
+                "end": 389.8999999985099,
+                "bytes": 1100,
+                "encoded": 800,
+                "decoded": 800
+              },
+              {
+                "path": "/api/queue",
+                "at": 392.79999999701977,
+                "end": 638,
+                "bytes": 18014,
+                "encoded": 17714,
+                "decoded": 17714
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "cargo",
+            "start": 1161.1999999955297,
+            "end": 1268.1000000014901,
+            "elapsed": 106.90000000596046,
+            "transferred": 942,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/cargo/lot-001",
+                "at": 1163.5,
+                "end": 1264.5,
+                "bytes": 942,
+                "encoded": 642,
+                "decoded": 642
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "desk",
+            "start": 2904.1999999955297,
+            "end": 2908.89999999851,
+            "elapsed": 4.700000002980232,
+            "transferred": 302,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/notices",
+                "at": 2908.10000000149,
+                "end": 3011.10000000149,
+                "bytes": 302,
+                "encoded": 2,
+                "decoded": 2
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "preview",
+            "start": 3103.89999999851,
+            "end": 3211.39999999851,
+            "elapsed": 107.5,
+            "transferred": 1196,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/preview",
+                "at": 3105.39999999851,
+                "end": 3207.5,
+                "bytes": 1196,
+                "encoded": 896,
+                "decoded": 896
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "confirm",
+            "start": 3252.10000000149,
+            "end": 3630.7999999970198,
+            "elapsed": 378.69999999552965,
+            "transferred": 19097,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/confirm",
+                "at": 3252.2999999970198,
+                "end": 3377.60000000149,
+                "bytes": 1081,
+                "encoded": 781,
+                "decoded": 781
+              },
+              {
+                "path": "/api/queue",
+                "at": 3380.60000000149,
+                "end": 3624.10000000149,
+                "bytes": 18016,
+                "encoded": 17716,
+                "decoded": 17716
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "history",
+            "start": 3969.7999999970198,
+            "end": 4069.89999999851,
+            "elapsed": 100.10000000149012,
+            "transferred": 371,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/custody",
+                "at": 3970.7999999970198,
+                "end": 4068.5,
+                "bytes": 371,
+                "encoded": 71,
+                "decoded": 71
+              }
+            ],
+            "blocking": 0
+          }
+        ],
+        "firstShift": 0.02822583292586213,
+        "tasks": [],
+        "resources": [
+          {
+            "path": "/assets/cargo-26d8ff85f42a2c0a.css",
+            "at": 118.10000000149012,
+            "end": 221,
+            "bytes": 1331,
+            "encoded": 1031,
+            "decoded": 3043
+          },
+          {
+            "path": "/assets/overview-ec9a5219.js",
+            "at": 118.19999999552965,
+            "end": 285.79999999701977,
+            "bytes": 7032,
+            "encoded": 6732,
+            "decoded": 25628
+          },
+          {
+            "path": "/api/options",
+            "at": 291,
+            "end": 389.8999999985099,
+            "bytes": 1100,
+            "encoded": 800,
+            "decoded": 800
+          },
+          {
+            "path": "/favicon.ico",
+            "at": 325.8999999985099,
+            "end": 429.5,
+            "bytes": 300,
+            "encoded": 0,
+            "decoded": 0
+          },
+          {
+            "path": "/api/queue",
+            "at": 392.79999999701977,
+            "end": 638,
+            "bytes": 18014,
+            "encoded": 17714,
+            "decoded": 17714
+          },
+          {
+            "path": "/api/cargo/lot-001",
+            "at": 1163.5,
+            "end": 1264.5,
+            "bytes": 942,
+            "encoded": 642,
+            "decoded": 642
+          },
+          {
+            "path": "/api/notices",
+            "at": 2908.10000000149,
+            "end": 3011.10000000149,
+            "bytes": 302,
+            "encoded": 2,
+            "decoded": 2
+          },
+          {
+            "path": "/api/preview",
+            "at": 3105.39999999851,
+            "end": 3207.5,
+            "bytes": 1196,
+            "encoded": 896,
+            "decoded": 896
+          },
+          {
+            "path": "/api/confirm",
+            "at": 3252.2999999970198,
+            "end": 3377.60000000149,
+            "bytes": 1081,
+            "encoded": 781,
+            "decoded": 781
+          },
+          {
+            "path": "/api/queue",
+            "at": 3380.60000000149,
+            "end": 3624.10000000149,
+            "bytes": 18016,
+            "encoded": 17716,
+            "decoded": 17716
+          },
+          {
+            "path": "/api/custody",
+            "at": 3970.7999999970198,
+            "end": 4068.5,
+            "bytes": 371,
+            "encoded": 71,
+            "decoded": 71
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "at": 4185.10000000149,
+            "end": 4290.10000000149,
+            "bytes": 1064,
+            "encoded": 764,
+            "decoded": 764
+          }
+        ],
+        "marks": {
+          "queue-ready": 643.5,
+          "detail-request": 1161.1999999955297,
+          "detail-ready": 1163.5,
+          "cargo-data-ready": 1268.1000000014901,
+          "work-request": 2904.1999999955297,
+          "work-ready": 2908.89999999851,
+          "preview-request": 3103.89999999851,
+          "preview-ready": 3211.39999999851,
+          "confirm-request": 3252.10000000149,
+          "confirm-ready": 3630.7999999970198,
+          "records-request": 3969.7999999970198,
+          "records-ready": 3970.7999999970198,
+          "log-data-ready": 4069.89999999851
+        }
+      },
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 17714
+        },
+        {
+          "path": "/api/cargo/lot-001",
+          "method": "GET",
+          "status": 200,
+          "bytes": 642
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 17714
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 896
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 781
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 17716
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 409,
+          "bytes": 327
+        },
+        {
+          "path": "/api/custody/handoff-1.csv",
+          "method": "GET",
+          "status": 200,
+          "bytes": 396
+        },
+        {
+          "path": "/api/custody",
+          "method": "GET",
+          "status": 200,
+          "bytes": 71
+        },
+        {
+          "path": "/api/custody/handoff-1",
+          "method": "GET",
+          "status": 200,
+          "bytes": 764
+        }
+      ],
+      "recovered": "handoff-1",
+      "result": {
+        "confirmed": 2,
+        "laterRejected": "DRAFT_CHANGED",
+        "downloaded": true
+      }
+    },
+    {
+      "load": "desktop",
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "rows": 8,
+      "evidence": {
+        "phases": [
+          {
+            "name": "queue",
+            "start": 0,
+            "end": 93.19999999552965,
+            "elapsed": 93.19999999552965,
+            "transferred": 8744,
+            "files": [
+              "cargo-26d8ff85f42a2c0a.css",
+              "overview-c6f3919e.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/options",
+                "at": 52.5,
+                "end": 70.89999999850988,
+                "bytes": 1100,
+                "encoded": 800,
+                "decoded": 800
+              },
+              {
+                "path": "/api/queue",
+                "at": 71.69999999552965,
+                "end": 92.39999999850988,
+                "bytes": 1766,
+                "encoded": 1466,
+                "decoded": 1466
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "cargo",
+            "start": 167.5,
+            "end": 216.09999999403954,
+            "elapsed": 48.599999994039536,
+            "transferred": 3824,
+            "files": [
+              "evidence-287d6e2f.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/cargo/lot-001",
+                "at": 190.5,
+                "end": 215.19999999552965,
+                "bytes": 942,
+                "encoded": 642,
+                "decoded": 642
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "desk",
+            "start": 661.8999999985099,
+            "end": 691,
+            "elapsed": 29.100000001490116,
+            "transferred": 3587,
+            "files": [
+              "scans-ba3aa1e3.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/notices",
+                "at": 690.6999999955297,
+                "end": 709,
+                "bytes": 302,
+                "encoded": 2,
+                "decoded": 2
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "preview",
+            "start": 845.6999999955297,
+            "end": 871.5999999940395,
+            "elapsed": 25.899999998509884,
+            "transferred": 1196,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/preview",
+                "at": 846,
+                "end": 870.6999999955297,
+                "bytes": 1196,
+                "encoded": 896,
+                "decoded": 896
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "confirm",
+            "start": 895.0999999940395,
+            "end": 942.3999999985099,
+            "elapsed": 47.30000000447035,
+            "transferred": 2849,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/confirm",
+                "at": 895.2999999970198,
+                "end": 920,
+                "bytes": 1081,
+                "encoded": 781,
+                "decoded": 781
+              },
+              {
+                "path": "/api/queue",
+                "at": 920.7999999970198,
+                "end": 941.6999999955297,
+                "bytes": 1768,
+                "encoded": 1468,
+                "decoded": 1468
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "history",
+            "start": 1063.7999999970198,
+            "end": 1102.6999999955297,
+            "elapsed": 38.899999998509884,
+            "transferred": 371,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/custody",
+                "at": 1081.0999999940395,
+                "end": 1102.0999999940395,
+                "bytes": 371,
+                "encoded": 71,
+                "decoded": 71
+              }
+            ],
+            "blocking": 0
+          }
+        ],
+        "firstShift": 0.0027090576171875,
+        "tasks": [],
+        "resources": [
+          {
+            "path": "/assets/cargo-26d8ff85f42a2c0a.css",
+            "at": 23.69999999552965,
+            "end": 43,
+            "bytes": 1331,
+            "encoded": 1031,
+            "decoded": 3043
+          },
+          {
+            "path": "/assets/overview-c6f3919e.js",
+            "at": 23.799999997019768,
+            "end": 48.29999999701977,
+            "bytes": 2633,
+            "encoded": 2333,
+            "decoded": 7174
+          },
+          {
+            "path": "/api/options",
+            "at": 52.5,
+            "end": 70.89999999850988,
+            "bytes": 1100,
+            "encoded": 800,
+            "decoded": 800
+          },
+          {
+            "path": "/favicon.ico",
+            "at": 54,
+            "end": 72.59999999403954,
+            "bytes": 300,
+            "encoded": 0,
+            "decoded": 0
+          },
+          {
+            "path": "/api/queue",
+            "at": 71.69999999552965,
+            "end": 92.39999999850988,
+            "bytes": 1766,
+            "encoded": 1466,
+            "decoded": 1466
+          },
+          {
+            "path": "/assets/evidence-287d6e2f.js",
+            "at": 167.79999999701977,
+            "end": 189.69999999552965,
+            "bytes": 2882,
+            "encoded": 2582,
+            "decoded": 9078
+          },
+          {
+            "path": "/api/cargo/lot-001",
+            "at": 190.5,
+            "end": 215.19999999552965,
+            "bytes": 942,
+            "encoded": 642,
+            "decoded": 642
+          },
+          {
+            "path": "/assets/scans-ba3aa1e3.js",
+            "at": 662.0999999940395,
+            "end": 688.8999999985099,
+            "bytes": 3285,
+            "encoded": 2985,
+            "decoded": 9692
+          },
+          {
+            "path": "/api/notices",
+            "at": 690.6999999955297,
+            "end": 709,
+            "bytes": 302,
+            "encoded": 2,
+            "decoded": 2
+          },
+          {
+            "path": "/api/preview",
+            "at": 846,
+            "end": 870.6999999955297,
+            "bytes": 1196,
+            "encoded": 896,
+            "decoded": 896
+          },
+          {
+            "path": "/api/confirm",
+            "at": 895.2999999970198,
+            "end": 920,
+            "bytes": 1081,
+            "encoded": 781,
+            "decoded": 781
+          },
+          {
+            "path": "/api/queue",
+            "at": 920.7999999970198,
+            "end": 941.6999999955297,
+            "bytes": 1768,
+            "encoded": 1468,
+            "decoded": 1468
+          },
+          {
+            "path": "/api/custody",
+            "at": 1081.0999999940395,
+            "end": 1102.0999999940395,
+            "bytes": 371,
+            "encoded": 71,
+            "decoded": 71
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "at": 1183,
+            "end": 1202.5,
+            "bytes": 1064,
+            "encoded": 764,
+            "decoded": 764
+          }
+        ],
+        "marks": {
+          "queue-ready": 93.19999999552965,
+          "detail-request": 167.5,
+          "detail-ready": 190.5,
+          "cargo-data-ready": 216.09999999403954,
+          "work-request": 661.8999999985099,
+          "work-ready": 691,
+          "preview-request": 845.6999999955297,
+          "preview-ready": 871.5999999940395,
+          "confirm-request": 895.0999999940395,
+          "confirm-ready": 942.3999999985099,
+          "records-request": 1063.7999999970198,
+          "records-ready": 1081.0999999940395,
+          "log-data-ready": 1102.6999999955297
+        }
+      },
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/cargo/lot-001",
+          "method": "GET",
+          "status": 200,
+          "bytes": 642
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 896
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 781
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1468
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 409,
+          "bytes": 327
+        },
+        {
+          "path": "/api/custody/handoff-1.csv",
+          "method": "GET",
+          "status": 200,
+          "bytes": 396
+        },
+        {
+          "path": "/api/custody",
+          "method": "GET",
+          "status": 200,
+          "bytes": 71
+        },
+        {
+          "path": "/api/custody/handoff-1",
+          "method": "GET",
+          "status": 200,
+          "bytes": 764
+        }
+      ],
+      "recovered": "handoff-1",
+      "result": {
+        "confirmed": 2,
+        "laterRejected": "DRAFT_CHANGED",
+        "downloaded": true
+      }
+    },
+    {
+      "load": "slow",
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "rows": 98,
+      "evidence": {
+        "phases": [
+          {
+            "name": "queue",
+            "start": 0,
+            "end": 633.5,
+            "elapsed": 633.5,
+            "transferred": 24992,
+            "files": [
+              "cargo-26d8ff85f42a2c0a.css",
+              "overview-c6f3919e.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/options",
+                "at": 261.09999999403954,
+                "end": 367.59999999403954,
+                "bytes": 1100,
+                "encoded": 800,
+                "decoded": 800
+              },
+              {
+                "path": "/api/queue",
+                "at": 372.3999999985099,
+                "end": 626,
+                "bytes": 18014,
+                "encoded": 17714,
+                "decoded": 17714
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "cargo",
+            "start": 1137.8999999985099,
+            "end": 1361.6999999955297,
+            "elapsed": 223.79999999701977,
+            "transferred": 3824,
+            "files": [
+              "evidence-287d6e2f.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/cargo/lot-001",
+                "at": 1254.5999999940395,
+                "end": 1358.7999999970198,
+                "bytes": 942,
+                "encoded": 642,
+                "decoded": 642
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "desk",
+            "start": 3157.2999999970198,
+            "end": 3297,
+            "elapsed": 139.70000000298023,
+            "transferred": 3587,
+            "files": [
+              "scans-ba3aa1e3.js"
+            ],
+            "requests": [
+              {
+                "path": "/api/notices",
+                "at": 3295.0999999940395,
+                "end": 3405.5999999940395,
+                "bytes": 302,
+                "encoded": 2,
+                "decoded": 2
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "preview",
+            "start": 3550.6999999955297,
+            "end": 3682.5999999940395,
+            "elapsed": 131.89999999850988,
+            "transferred": 1196,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/preview",
+                "at": 3551.89999999851,
+                "end": 3679.7999999970198,
+                "bytes": 1196,
+                "encoded": 896,
+                "decoded": 896
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "confirm",
+            "start": 3716.7999999970198,
+            "end": 4088.7999999970198,
+            "elapsed": 372,
+            "transferred": 19097,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/confirm",
+                "at": 3718.0999999940395,
+                "end": 3835.2999999970198,
+                "bytes": 1081,
+                "encoded": 781,
+                "decoded": 781
+              },
+              {
+                "path": "/api/queue",
+                "at": 3838.2999999970198,
+                "end": 4082,
+                "bytes": 18016,
+                "encoded": 17716,
+                "decoded": 17716
+              }
+            ],
+            "blocking": 0
+          },
+          {
+            "name": "history",
+            "start": 4418.29999999702,
+            "end": 4542.19999999553,
+            "elapsed": 123.89999999850988,
+            "transferred": 371,
+            "files": [],
+            "requests": [
+              {
+                "path": "/api/custody",
+                "at": 4430,
+                "end": 4539.79999999702,
+                "bytes": 371,
+                "encoded": 71,
+                "decoded": 71
+              }
+            ],
+            "blocking": 0
+          }
+        ],
+        "firstShift": 0.02822583292586213,
+        "tasks": [],
+        "resources": [
+          {
+            "path": "/assets/cargo-26d8ff85f42a2c0a.css",
+            "at": 117.89999999850988,
+            "end": 222,
+            "bytes": 1331,
+            "encoded": 1031,
+            "decoded": 3043
+          },
+          {
+            "path": "/assets/overview-c6f3919e.js",
+            "at": 119,
+            "end": 248,
+            "bytes": 2633,
+            "encoded": 2333,
+            "decoded": 7174
+          },
+          {
+            "path": "/api/options",
+            "at": 261.09999999403954,
+            "end": 367.59999999403954,
+            "bytes": 1100,
+            "encoded": 800,
+            "decoded": 800
+          },
+          {
+            "path": "/favicon.ico",
+            "at": 287.09999999403954,
+            "end": 391.3999999985099,
+            "bytes": 300,
+            "encoded": 0,
+            "decoded": 0
+          },
+          {
+            "path": "/api/queue",
+            "at": 372.3999999985099,
+            "end": 626,
+            "bytes": 18014,
+            "encoded": 17714,
+            "decoded": 17714
+          },
+          {
+            "path": "/assets/evidence-287d6e2f.js",
+            "at": 1138.0999999940395,
+            "end": 1252.6999999955297,
+            "bytes": 2882,
+            "encoded": 2582,
+            "decoded": 9078
+          },
+          {
+            "path": "/api/cargo/lot-001",
+            "at": 1254.5999999940395,
+            "end": 1358.7999999970198,
+            "bytes": 942,
+            "encoded": 642,
+            "decoded": 642
+          },
+          {
+            "path": "/assets/scans-ba3aa1e3.js",
+            "at": 3158.0999999940395,
+            "end": 3287.89999999851,
+            "bytes": 3285,
+            "encoded": 2985,
+            "decoded": 9692
+          },
+          {
+            "path": "/api/notices",
+            "at": 3295.0999999940395,
+            "end": 3405.5999999940395,
+            "bytes": 302,
+            "encoded": 2,
+            "decoded": 2
+          },
+          {
+            "path": "/api/preview",
+            "at": 3551.89999999851,
+            "end": 3679.7999999970198,
+            "bytes": 1196,
+            "encoded": 896,
+            "decoded": 896
+          },
+          {
+            "path": "/api/confirm",
+            "at": 3718.0999999940395,
+            "end": 3835.2999999970198,
+            "bytes": 1081,
+            "encoded": 781,
+            "decoded": 781
+          },
+          {
+            "path": "/api/queue",
+            "at": 3838.2999999970198,
+            "end": 4082,
+            "bytes": 18016,
+            "encoded": 17716,
+            "decoded": 17716
+          },
+          {
+            "path": "/api/custody",
+            "at": 4430,
+            "end": 4539.79999999702,
+            "bytes": 371,
+            "encoded": 71,
+            "decoded": 71
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "at": 4617.39999999851,
+            "end": 4722.39999999851,
+            "bytes": 1064,
+            "encoded": 764,
+            "decoded": 764
+          }
+        ],
+        "marks": {
+          "queue-ready": 633.5,
+          "detail-request": 1137.8999999985099,
+          "detail-ready": 1254.5999999940395,
+          "cargo-data-ready": 1361.6999999955297,
+          "work-request": 3157.2999999970198,
+          "work-ready": 3297,
+          "preview-request": 3550.6999999955297,
+          "preview-ready": 3682.5999999940395,
+          "confirm-request": 3716.7999999970198,
+          "confirm-ready": 4088.7999999970198,
+          "records-request": 4418.29999999702,
+          "records-ready": 4430.0999999940395,
+          "log-data-ready": 4542.19999999553
+        }
+      },
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 17714
+        },
+        {
+          "path": "/api/cargo/lot-001",
+          "method": "GET",
+          "status": 200,
+          "bytes": 642
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 17714
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 896
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 781
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 17716
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 409,
+          "bytes": 327
+        },
+        {
+          "path": "/api/custody/handoff-1.csv",
+          "method": "GET",
+          "status": 200,
+          "bytes": 396
+        },
+        {
+          "path": "/api/custody",
+          "method": "GET",
+          "status": 200,
+          "bytes": 71
+        },
+        {
+          "path": "/api/custody/handoff-1",
+          "method": "GET",
+          "status": 200,
+          "bytes": 764
+        }
+      ],
+      "recovered": "handoff-1",
+      "result": {
+        "confirmed": 2,
+        "laterRejected": "DRAFT_CHANGED",
+        "downloaded": true
+      }
+    }
+  ],
+  "reroutes": [
+    {
+      "load": "desktop",
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 430
+        },
+        {
+          "path": "/api/notices",
+          "method": "POST",
+          "status": 201,
+          "bytes": 93
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 837
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1279
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 1110
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1109
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 894
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1465
+        },
+        {
+          "path": "/api/cargo/lot-003",
+          "method": "GET",
+          "status": 200,
+          "bytes": 831
+        },
+        {
+          "path": "/api/cargo/lot-002",
+          "method": "GET",
+          "status": 200,
+          "bytes": 652
+        }
+      ],
+      "result": {
+        "eligible": 2,
+        "airborneBefore": 1,
+        "receipt": "handoff-2",
+        "rejectedMixed": "PHASE",
+        "queueLean": true
+      },
+      "timing": {
+        "reroute-notice-start": 158.39999999850988,
+        "reroute-confirm-ready": 362.8999999985099
+      },
+      "bytes": 3757
+    },
+    {
+      "load": "slow",
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 430
+        },
+        {
+          "path": "/api/notices",
+          "method": "POST",
+          "status": 201,
+          "bytes": 93
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 837
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1279
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 1110
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1109
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 894
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1465
+        },
+        {
+          "path": "/api/cargo/lot-003",
+          "method": "GET",
+          "status": 200,
+          "bytes": 831
+        },
+        {
+          "path": "/api/cargo/lot-002",
+          "method": "GET",
+          "status": 200,
+          "bytes": 652
+        }
+      ],
+      "result": {
+        "eligible": 2,
+        "airborneBefore": 1,
+        "receipt": "handoff-2",
+        "rejectedMixed": "PHASE",
+        "queueLean": true
+      },
+      "timing": {
+        "reroute-notice-start": 538.2999999970198,
+        "reroute-confirm-ready": 1123.6999999955297
+      },
+      "bytes": 3757
+    },
+    {
+      "load": "desktop",
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 430
+        },
+        {
+          "path": "/api/notices",
+          "method": "POST",
+          "status": 201,
+          "bytes": 93
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 837
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1279
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 1110
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1109
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 894
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 894
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1465
+        },
+        {
+          "path": "/api/cargo/lot-003",
+          "method": "GET",
+          "status": 200,
+          "bytes": 831
+        },
+        {
+          "path": "/api/cargo/lot-002",
+          "method": "GET",
+          "status": 200,
+          "bytes": 652
+        }
+      ],
+      "result": {
+        "eligible": 2,
+        "airborneBefore": 1,
+        "receipt": "handoff-2",
+        "rejectedMixed": "PHASE",
+        "queueLean": true
+      },
+      "timing": {
+        "reroute-notice-start": 146.20000000298023,
+        "reroute-confirm-ready": 378.70000000298023
+      },
+      "bytes": 4651
+    },
+    {
+      "load": "slow",
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "api": [
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1466
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 430
+        },
+        {
+          "path": "/api/notices",
+          "method": "POST",
+          "status": 201,
+          "bytes": 93
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/options",
+          "method": "GET",
+          "status": 200,
+          "bytes": 800
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1290
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 837
+        },
+        {
+          "path": "/api/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1279
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 201,
+          "bytes": 1110
+        },
+        {
+          "path": "/api/confirm",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1109
+        },
+        {
+          "path": "/api/notices",
+          "method": "GET",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "path": "/api/notices/stop-west-21",
+          "method": "GET",
+          "status": 200,
+          "bytes": 894
+        },
+        {
+          "path": "/api/queue",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1465
+        },
+        {
+          "path": "/api/cargo/lot-003",
+          "method": "GET",
+          "status": 200,
+          "bytes": 831
+        },
+        {
+          "path": "/api/cargo/lot-002",
+          "method": "GET",
+          "status": 200,
+          "bytes": 652
+        }
+      ],
+      "result": {
+        "eligible": 2,
+        "airborneBefore": 1,
+        "receipt": "handoff-2",
+        "rejectedMixed": "PHASE",
+        "queueLean": true
+      },
+      "timing": {
+        "reroute-notice-start": 582.7000000029802,
+        "reroute-confirm-ready": 1224.1000000014901
+      },
+      "bytes": 3757
+    }
+  ],
+  "comparisons": [
+    {
+      "load": "desktop",
+      "rows": 8,
+      "baselineBytes": 13143,
+      "splitBytes": 8744,
+      "queueMs": 93.19999999552965,
+      "deskMs": 29.100000001490116,
+      "confirmMs": 47.30000000447035,
+      "blockingMs": 0,
+      "firstLayoutShift": 0.0027090576171875
+    },
+    {
+      "load": "slow",
+      "rows": 98,
+      "baselineBytes": 29391,
+      "splitBytes": 24992,
+      "queueMs": 633.5,
+      "deskMs": 139.70000000298023,
+      "confirmMs": 372,
+      "blockingMs": 0,
+      "firstLayoutShift": 0.02822583292586213
+    }
+  ]
+}

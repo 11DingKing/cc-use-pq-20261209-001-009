@@ -15,7 +15,9 @@ export function receiptCsv(report,spec) {
     ['货单','标签','动作','航段','原因','原阶段','当前阶段','责任方','货态版本'],
   ];
   for (const entry of report.events) {
-    rows.push([entry.id,entry.barcode,actionLabel[entry.action],entry.leg,entry.reason,
+    const leg=entry.action==='reroute' ? entry.originalLeg+' → '+entry.newLeg : entry.leg;
+    const reason=entry.action==='reroute' ? '通知 '+entry.notice : entry.reason;
+    rows.push([entry.id,entry.barcode,actionLabel[entry.action],leg,reason,
       phaseLabel[entry.before.phase],phaseLabel[entry.after.phase],entry.after.custodian,entry.after.revision]);
   }
   return '\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';

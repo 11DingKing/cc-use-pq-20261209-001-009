@@ -32,6 +32,10 @@ button:disabled { opacity:.55; cursor:default; }
 .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:12px; }
 article { background:#fff; padding:14px; border:1px solid var(--edge); border-radius:7px; }
 .cargo-meta { display:flex; justify-content:space-between; color:#45626d; font: .87rem ui-monospace,monospace; margin-bottom:11px; }
+.reroute-tag { background:#0f5b78; color:#fff; border-radius:5px; padding:1px 7px; font-family:inherit; }
+#notice-candidates h3 { font-size:.95rem; margin:10px 0 6px; }
+#notice-candidates table { font-size:.84rem; }
+.reroute-note { background:#e6f1f6; border-left:3px solid #0f5b78; padding:7px 10px; border-radius:4px; }
 .phase { color:#145168; font-weight:660; }
 [data-phase="held"] .phase { color:#903500; }
 dialog { width:min(710px,calc(100vw - 28px)); max-height:calc(100dvh - 40px);

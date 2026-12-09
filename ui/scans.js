@@ -1,10 +1,11 @@
 import {actionLabel,minuteText,phaseLabel} from '../journey/labels.js';
-import {api,button,label,listTable,node,select} from './dom.js';
+import {api,button,fill,label,listTable,node,select} from './dom.js';
 import {localStore,readPending,savePending} from './pending.js';
 
 function resultRows(report) {
   const rows=report.events.map(item=>[item.barcode,actionLabel[item.action],
-    phaseLabel[item.before.phase]+' → '+phaseLabel[item.after.phase],item.leg]);
+    phaseLabel[item.before.phase]+' → '+phaseLabel[item.after.phase],
+    item.action==='reroute' ? item.originalLeg+' → '+item.newLeg : item.leg]);
   if (report.failures?.length) {
     for (const item of report.failures) rows.push([item.barcode,'待核对',item.message,'—']);
   }
@@ -30,6 +31,19 @@ export function openScans(host,context) {
   const barcode=node('input','',{id:'barcode',maxlength:24,autocomplete:'off',placeholder:'例如 C10001'});
   const action=select('work-action',Object.entries(actionLabel).map(([id,label])=>({id,label})));
   const reason=select('work-reason',[{id:'damage',label:'包装破损'},{id:'document',label:'单据待查'}]);
+  const noticePick=select('work-notice',[{id:'',label:'加载停班通知中'}]);
+  const candidateBox=node('div','',{id:'notice-candidates'});
+  const controller=new AbortController();
+  let notices=[];
+  let ended=false;
+  api('/api/notices',{signal:controller.signal}).then(items=>{
+    if (ended) return;
+    notices=items;
+    fill(noticePick,[{id:'',label:items.length?'选择停班通知':'暂无停班通知'},
+      ...items.map(item=>({id:item.id,label:item.id+' · '+item.leg+' → '+item.replacement}))]);
+    if (items.length) noticePick.value=items[0].id;
+    buttons();
+  }).catch(()=>{if(!ended) fill(noticePick,[{id:'',label:'停班通知读取失败'}]);});
   const add=button('加入草稿',addItem,{id:'scan-add'});
   const preview=button('核对交接',review,{id:'preview',class:'primary'});
   const confirm=button('确认整组交接',submit,{id:'confirm',class:'primary'});
@@ -37,11 +51,9 @@ export function openScans(host,context) {
   const selection=node('div','',{id:'scanned'});
   const panel=node('div');
   const holder=node('div','',{class:'fields'});
-  const controller=new AbortController();
   let lines=saved?.lines ?? [];
   let ready=saved?.pending ?? null;
   let busy=false;
-  let ended=false;
   let invalid=false;
 
   function snapshot() {
@@ -54,6 +66,7 @@ export function openScans(host,context) {
       input.disabled=busy;
     }
     reason.disabled=busy || action.value!=='hold';
+    noticePick.disabled=busy || action.value!=='reroute';
     preview.disabled=busy || !lines.length || invalid;
     confirm.disabled=busy || !ready || invalid;
   }
@@ -91,7 +104,13 @@ export function openScans(host,context) {
       feedback.textContent=lines.length>=16?'同组最多十六票':'该标签已在草稿中';
       return;
     }
-    const value=action.value==='hold' ? reason.value : action.value==='release' ? 'cleared' : '';
+    const value=action.value==='hold' ? reason.value :
+      action.value==='release' ? 'cleared' :
+      action.value==='reroute' ? (noticePick.value || '') : '';
+    if (action.value==='reroute' && !value) {
+      feedback.textContent='改派需要先选择有效的停班通知';
+      return;
+    }
     lines.push({barcode:normalized,action:action.value,reason:value});
     barcode.value='';
     edit();
@@ -157,12 +176,35 @@ export function openScans(host,context) {
     }
   }
 
+  async function loadCandidates() {
+    if (action.value!=='reroute' || !noticePick.value) {
+      candidateBox.replaceChildren();
+      return;
+    }
+    candidateBox.replaceChildren(node('p','正在读取改派候选'));
+    try {
+      const view=await api('/api/notices/'+encodeURIComponent(noticePick.value),{signal:controller.signal});
+      if (ended) return;
+      const rows=view.candidates.map(item=>{
+        const state=item.phase==='airborne' ? '已在途 · 原站按历史凭证接收' :
+          item.eligible ? '待改派 · '+item.replacement : '不可改派 · '+item.message;
+        return [item.barcode,item.phase==='airborne'?'已交运':'待装机',state];
+      });
+      candidateBox.replaceChildren(node('h3','停班通知候选 · 可改派 '+view.eligible+' 票 / 在途 '+view.airborne+' 票'),
+        listTable(['标签','当前货态','改派判断'],rows));
+    } catch (error) {
+      if (!ended) candidateBox.replaceChildren(node('p',error.message,{role:'alert'}));
+    }
+  }
+
   holder.append(label('负责站点',station),label('UTC 业务分钟',clock),stamp);
-  host.replaceChildren(holder,label('货件扫码',barcode),label('动作',action),label('暂停原因',reason),add,
+  host.replaceChildren(holder,label('货件扫码',barcode),label('动作',action),label('暂停原因',reason),
+    label('停班通知依据',noticePick),candidateBox,add,
     selection,preview,confirm,feedback,panel);
   station.addEventListener('change',edit);
   clock.addEventListener('input',edit);
-  action.addEventListener('change',buttons);
+  action.addEventListener('change',()=>{buttons();void loadCandidates();});
+  noticePick.addEventListener('change',()=>{void loadCandidates();});
   barcode.addEventListener('keydown',event=>{if (event.key==='Enter') addItem();});
   if (ready) feedback.textContent='已恢复核对请求，可按原编号确认或找回结果';
   render();

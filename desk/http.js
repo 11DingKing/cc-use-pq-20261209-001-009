@@ -95,6 +95,10 @@ export async function launch(directory,{port=0,extra=0,filename,writer,delay}={}
       }));
     } else if (path==='/api/custody') {
       json(response,200,ledger.journal(url.searchParams.get('station') ?? '',Number(url.searchParams.get('limit') ?? 20)));
+    } else if (path==='/api/notices') {
+      json(response,200,ledger.notices());
+    } else if (path.startsWith('/api/notices/')) {
+      json(response,200,ledger.candidates(decodeURIComponent(path.slice('/api/notices/'.length))));
     } else if (path.startsWith('/api/custody/')) {
       const number=path.slice('/api/custody/'.length);
       if (number.endsWith('.csv')) {
@@ -117,6 +121,8 @@ export async function launch(directory,{port=0,extra=0,filename,writer,delay}={}
       if (request.method==='GET') await get(request,response,url);
       else if (request.method==='POST' && url.pathname==='/api/preview') {
         json(response,200,ledger.preview(await receive(request)));
+      } else if (request.method==='POST' && url.pathname==='/api/notices') {
+        json(response,201,ledger.notice(await receive(request)));
       } else if (request.method==='POST' && url.pathname==='/api/confirm') {
         const receipt=await ledger.commit(await receive(request));
         json(response,receipt.repeated?200:201,receipt);

@@ -7,5 +7,8 @@ export function minuteText(value) {
 
 export const phaseLabel=Object.freeze({waiting:'待装机',airborne:'已交运',arrived:'中转已收',
   held:'暂停办理',finished:'到站结清'});
-export const actionLabel=Object.freeze({load:'装机交运',receive:'到站接收',hold:'转暂停',release:'复核解封'});
+export const actionLabel=Object.freeze({load:'装机交运',receive:'到站接收',hold:'转暂停',
+  release:'复核解封',reroute:'停班改派'});
 export const kindLabel=Object.freeze({standard:'普货',cool:'温控',priority:'优先'});
+export const noticeReasonLabel=Object.freeze({operational:'运营调整',weather:'天气原因',
+  mechanical:'机务检查'});

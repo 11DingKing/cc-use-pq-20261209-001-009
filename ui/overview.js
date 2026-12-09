@@ -7,6 +7,7 @@ const status=document.querySelector('#queue-status');
 const sheet=document.querySelector('#side');
 const scanOpen=document.querySelector('#scan-open');
 const recordsOpen=document.querySelector('#records-open');
+const noticeOpen=document.querySelector('#notice-open');
 let filters;
 let inFlight;
 let generation=0;
@@ -30,7 +31,8 @@ function render(data) {
     const open=button('查看流转',event=>panel('detail',event.currentTarget,row.id),
       {'data-detail':row.id,'aria-label':'查看流转 '+row.title});
     const meta=node('div','',{class:'cargo-meta'});
-    meta.append(node('span',row.barcode),node('span',row.leg));
+    meta.append(node('span',row.barcode),node('span',row.leg),
+      ...(row.rerouted ? [node('span','已改派',{class:'reroute-tag'})] : []));
     const text=node('p',kindLabel[row.kind]+' · '+row.pieces+' 箱 · '+stations.get(row.pending));
     item.append(meta,node('h2',row.title),text,node('p',phaseLabel[row.phase],{class:'phase'}),open);
     cards.append(item);
@@ -74,7 +76,8 @@ async function panel(kind,trigger,id) {
   hide();
   restoreFocus=trigger;
   const turn=generation;
-  const heading=node('h2',kind==='work'?'办理交接':kind==='detail'?'货件流转':'交接凭证',{id:'panel-title'});
+  const heading=node('h2',kind==='work'?'办理交接':kind==='detail'?'货件流转':
+    kind==='notices'?'停班改派':'交接凭证',{id:'panel-title'});
   const anchor=node('div','',{class:'panel-bar'});
   anchor.append(heading,button('关闭',hide,{id:'dismiss'}));
   const body=node('div');
@@ -88,7 +91,8 @@ async function panel(kind,trigger,id) {
     if (turn!==generation) return;
     const context={filters,id,refresh,station:document.querySelector('#station').value};
     dispose=kind==='work' ? feature.openScans(body,context) :
-      kind==='detail' ? feature.openDetail(body,context) : feature.openRecords(body,context);
+      kind==='detail' ? feature.openDetail(body,context) :
+      kind==='notices' ? feature.openNotices(body,context) : feature.openRecords(body,context);
     sheet.dataset.mode=kind;
     performance.mark(kind+'-ready');
   } catch (error) {
@@ -103,14 +107,16 @@ async function start() {
     await refresh();
     scanOpen.disabled=false;
     recordsOpen.disabled=false;
+    noticeOpen.disabled=false;
   } catch (error) {
     status.textContent=error.message;
   }
 }
 
-scanOpen.disabled=recordsOpen.disabled=true;
+scanOpen.disabled=recordsOpen.disabled=noticeOpen.disabled=true;
 scanOpen.addEventListener('click',event=>panel('work',event.currentTarget));
 recordsOpen.addEventListener('click',event=>panel('records',event.currentTarget));
+noticeOpen.addEventListener('click',event=>panel('notices',event.currentTarget));
 sheet.addEventListener('cancel',event=>{event.preventDefault();hide();});
 form.addEventListener('submit',event=>{event.preventDefault();void refresh();});
 void start();

@@ -1,5 +1,5 @@
 import {actionLabel,kindLabel,minuteText,phaseLabel} from '../journey/labels.js';
-import {api,button,label,listTable,node,select} from './dom.js';
+import {api,button,fill,label,listTable,node,select} from './dom.js';
 
 function stationName(stations,id) {
   return stations.find(item=>item.id===id)?.label ?? id;
@@ -14,10 +14,13 @@ function showCargo(host,record,stations) {
     minuteText(leg.arrival)+' 至 '+minuteText(leg.lastReceive),
   ]));
   const rows=trail.map(item=>[item.number,actionLabel[item.action],
-    phaseLabel[item.now],minuteText(item.at),item.reason || '—']);
+    phaseLabel[item.now],minuteText(item.at),item.notice ? '通知 '+item.notice : (item.reason || '—')]);
+  const rerouteNote=record.rerouted ? node('p','改派货件 · 原始路径 '+
+    record.originalLegs.join(' → ')+' · 当前路径 '+record.route.join(' → '),
+    {class:'reroute-note','data-rerouted':'true'}) : null;
   host.replaceChildren(node('h3',shipment.title),
     node('p',shipment.barcode+' · '+kindLabel[shipment.kind]+' · '+shipment.pieces+' 箱 · '+shipment.ref),
-    status,path,node('h3','已确认流转'),rows.length ? listTable(['凭证','动作','阶段','时刻','原因'],rows) :
+    status,...(rerouteNote ? [rerouteNote]:[]),path,node('h3','已确认流转'),rows.length ? listTable(['凭证','动作','阶段','时刻','原因'],rows) :
       node('p','暂无已确认交接'));
 }
 
@@ -97,4 +100,77 @@ export function openRecords(host,{station,filters}) {
     if (!listController.signal.aborted) first.textContent=error.message;
   });
   return ()=>{listController.abort();request?.abort();balanceRequest?.abort();};
+}
+
+export function openNotices(host,{filters}) {
+  const controller=new AbortController();
+  const legPick=select('notice-leg',[]);
+  const replacePick=select('notice-replacement',[]);
+  const idInput=node('input','',{id:'notice-id',maxlength:48,placeholder:'例如 stop-west-21',value:'stop-west-21'});
+  const atInput=node('input','',{id:'notice-at',type:'number',min:0,max:10080,value:150});
+  const reasonPick=select('notice-reason',[
+    {id:'operational',label:'运营调整'},{id:'weather',label:'天气原因'},{id:'mechanical',label:'机务检查'}]);
+  const status=node('p','正在读取航段',{role:'status'});
+  const list=node('section','',{id:'notice-list'});
+  const submit=button('登记停班通知',registerNotice,{id:'notice-submit',class:'primary'});
+  const field=node('div','',{class:'fields'});
+  field.append(label('通知编号',idInput),label('停班航段',legPick),label('改派航段',replacePick),
+    label('通知时刻',atInput),label('停班原因',reasonPick),submit);
+  host.replaceChildren(node('p','登记后该航段未发走货件只能改派，已交运货件仍由原接收站按历史凭证接收'),
+    field,status,list);
+
+  async function loadLegs() {
+    const legs=await api('/api/options',{signal:controller.signal});
+    if (controller.signal.aborted) return;
+    return legs;
+  }
+  loadLegs().then(options=>{
+    if (controller.signal.aborted || !options) return;
+    fill(legPick,options.legs ?? []);
+    fill(replacePick,options.legs ?? []);
+    renderList();
+  }).catch(error=>{if(!controller.signal.aborted) status.textContent=error.message;});
+
+  async function renderList() {
+    try {
+      const items=await api('/api/notices',{signal:controller.signal});
+      if (controller.signal.aborted) return;
+      status.textContent='已登记 '+items.length+' 份停班通知';
+      list.replaceChildren(...items.map(item=>{
+        const row=node('div','',{class:'notice-row','data-notice':item.id});
+        row.append(node('strong',item.id),node('span',item.leg+' → '+item.replacement),
+          button('查看候选',()=>showCandidates(item.id),{'data-candidates':item.id}));
+        return row;
+      }));
+    } catch (error) {
+      if (!controller.signal.aborted) status.textContent=error.message;
+    }
+  }
+
+  async function showCandidates(id) {
+    const view=await api('/api/notices/'+encodeURIComponent(id),{signal:controller.signal});
+    if (controller.signal.aborted) return;
+    const target=list.querySelector('[data-notice="'+id+'"]');
+    const table=listTable(['标签','货态','改派判断'],view.candidates.map(item=>[
+      item.barcode,item.phase==='airborne'?'已交运':'待装机',
+      item.phase==='airborne'?'已在途 · 原站历史凭证接收':
+        item.eligible?'可改派 · '+item.replacement:'不可改派 · '+item.message]));
+    target.append(table);
+  }
+
+  async function registerNotice() {
+    submit.disabled=true;
+    try {
+      const answer=await api('/api/notices',{signal:controller.signal,data:{
+        id:idInput.value.normalize('NFKC').trim(),leg:legPick.value,at:atInput.valueAsNumber,
+        replacement:replacePick.value,reason:reasonPick.value}});
+      status.textContent='已登记 '+answer.id;
+      await renderList();
+    } catch (error) {
+      if (!controller.signal.aborted) status.textContent=error.message;
+    } finally {
+      submit.disabled=false;
+    }
+  }
+  return ()=>controller.abort();
 }

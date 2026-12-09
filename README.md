@@ -2,17 +2,20 @@
 
 值班班组可查询在途及待交接货件，按货站和标签组成交接草稿，核对航段、办理窗口和货件状态。确认时如果同票由另一班组先处理，页面保留草稿并显示本次变化，整组等待重新确认。成功后可以复查明细、下载交接凭证和按班次复核台账。站点、货件、航段、时刻及业务规则均为本地合成样本。
 
+原航段临时停班时，可登记停班通知并指定同站后续航班作为改派航段。班组在通知面板查看候选货件：已交运货件保持在途，由原接收站按历史凭证接收；未装机的合格货件按通知办理改派，重新核对新航段、站点和截收窗口。停班航段不再接受装机，改派确认保留原航段、新航段和通知依据，重启后原站点与新站点分别看到各自待办。
+
 ## 启动与验证
 
 在 Node.js 22.23.4 的锁定运行环境中执行 `npm test`、`npm run build`，再用 `npm start` 打开本机地址 `http://127.0.0.1:4173`。可用 `PORT` 和 `CARGO_ARCHIVE` 指定端口与档案文件。演示采用本机单服务进程管理一份档案；恢复时重放已提交的交接组。
 
-`npm run acceptance` 用 Chromium 比较合包和拆包。两种发布都执行普通桌面及窄屏慢网工况，记录资源时序、实际字节、主线程阻塞和布局稳定性，并验证两班组争用、整组确认、下载和重启恢复。明细输出到 `observations/browser.json`。可用 `CARGO_CHROMIUM` 指向已安装的固定 Chromium。
+`npm run acceptance` 用 Chromium 比较合包和拆包。两种发布都执行普通桌面及窄屏慢网工况，记录资源时序、实际字节、主线程阻塞和布局稳定性，并验证两班组争用、整组确认、下载、停班改派（未装组与夹有在途货的待办组）和重启恢复。明细输出到 `observations/browser.json`。可用 `CARGO_CHROMIUM` 指向已安装的固定 Chromium。
 
 ## 业务规则
 
 - UTC 业务分钟从合成运营周期第 1 日 00:00 UTC 起算。标签形如 `C10001`。发出站可在航段截收前装机；接收站可以在到站窗口内接收。接收完成后进入下一段或结清。
 - 实物破损或单据不明时能暂停尚未发出的货，复核通过后可以解除。暂停以有效交接记录为准，不能在班组草稿里消除。
-- `POST /api/preview` 接收 `station`、`at`、`lines`。每项是 `barcode`、`action`、可选的 `reason`。成功预览返回可用于确认的 `proof`。
+- `POST /api/preview` 接收 `station`、`at`、`lines`。每项是 `barcode`、`action`、可选的 `reason`。成功预览返回可用于确认的 `proof`。`action` 为 `reroute` 时 `reason` 必须是已登记的停班通知编号。
 - `POST /api/confirm` 接收 `requestId`、`draft`、`proof`。同一个确认编号及内容重试不会重新登记事件。旧稿货态改变时返回 409，并附重新检查信息。
-- `GET /api/queue` 支持 `station`、`kind`、`phase` 和 `term`。`GET /api/cargo/<id>` 查询货件的航段与凭证线索。`GET /api/custody/<number>.csv` 下载已确认凭证。
+- `POST /api/notices` 登记停班通知，字段为 `id`、`leg`、`replacement`、`at`、`reason`。改派航段必须与停班航段同发出站、窗口更晚且承接对应货类。`GET /api/notices` 列出现有通知，`GET /api/notices/<id>` 返回候选货件并区分在途、可改派和不可改派。
+- `GET /api/queue` 支持 `station`、`kind`、`phase` 和 `term`。普通队列只给 `rerouted` 标记，不传输改派通知与完整改派历史。`GET /api/cargo/<id>` 查询货件的航段、原始与当前路径、凭证线索。`GET /api/custody/<number>.csv` 下载已确认凭证，改派凭证记录原航段、新航段和通知依据。
 - `GET /api/balance?station=cgo&first=0&last=1440` 的动作发生量只统计指定时间范围，当前逾期和暂停部分按最新货态判断，两者单位分别为票次和票数。

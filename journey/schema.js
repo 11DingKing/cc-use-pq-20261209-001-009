@@ -50,16 +50,19 @@ export function proofId(value) {
 }
 
 export const kinds=Object.freeze(['standard','cool','priority']);
-export const actions=Object.freeze(['load','receive','hold','release']);
+export const actions=Object.freeze(['load','receive','hold','release','reroute']);
 export const phases=Object.freeze(['waiting','airborne','arrived','held','finished']);
 export const reasons=Object.freeze(['damage','document','cleared']);
+export const noticeReasons=Object.freeze(['operational','weather','mechanical']);
 
 function selection(row) {
   fields(row,['barcode','action','reason'],'扫描项');
   requireCargo(actions.includes(row.action),'INPUT','未知交接动作');
   const reason=row.reason ?? '';
-  requireCargo(row.action==='hold' ? ['damage','document'].includes(reason) :
-    row.action==='release' ? reason==='cleared' : reason==='','INPUT','动作与交接原因不匹配');
+  const reasonOk=row.action==='hold' ? ['damage','document'].includes(reason) :
+    row.action==='release' ? reason==='cleared' :
+    row.action==='reroute' ? /^[a-z][a-z0-9-]{0,47}$/.test(reason) : reason==='';
+  requireCargo(reasonOk,'INPUT','动作与交接原因不匹配');
   return {barcode:scanCode(row.barcode),action:row.action,reason};
 }
 
@@ -73,4 +76,11 @@ export function draftOf(input) {
 export function commitOf(input) {
   fields(input,['requestId','draft','proof'],'交接确认');
   return {requestId:code(input.requestId,'确认编号'),draft:draftOf(input.draft),proof:proofId(input.proof)};
+}
+
+export function noticeOf(input) {
+  fields(input,['id','leg','at','replacement','reason'],'停班通知');
+  return {id:code(input.id,'通知编号'),leg:code(input.leg,'航段'),at:minute(input.at),
+    replacement:code(input.replacement,'改派航段'),
+    reason:requireCargo(noticeReasons.includes(input.reason),'INPUT','停班原因不在可选范围') ?? input.reason};
 }

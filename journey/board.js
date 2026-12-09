@@ -1,13 +1,17 @@
 import {kindLabel,phaseLabel} from './labels.js';
 import {code,integer,kinds,phases,requireCargo} from './schema.js';
 import {effectiveLeg} from './handoff.js';
+import {plannedRoute} from './notices.js';
 
 function counters() {
   return {waiting:0,airborne:0,arrived:0,held:0,finished:0};
 }
 
 export function options(spec) {
-  return {stations:[...spec.stations.values()],kinds:kinds.map(id=>({id,label:kindLabel[id]})),
+  return {stations:[...spec.stations.values()],
+    legs:[...spec.legs.values()].map(leg=>({id:leg.id,
+      label:leg.id+' · '+leg.from+' → '+leg.to})),
+    kinds:kinds.map(id=>({id,label:kindLabel[id]})),
     phases:phases.map(id=>({id,label:phaseLabel[id]}))};
 }
 
@@ -37,7 +41,8 @@ export function queue(spec,state,query={}) {
     const leg=effectiveLeg(spec,row);
     const pending=row.phase==='airborne' ? leg.to : row.custodian;
     const result={id:row.id,barcode:item.barcode,title:item.title,kind:item.kind,
-      pieces:item.pieces,phase:row.phase,leg:leg.id,pending,revision:row.revision};
+      pieces:item.pieces,phase:row.phase,leg:leg.id,pending,revision:row.revision,
+      rerouted:Boolean(row.reroute)};
     if (!matches(result,kind,phase,station,normalized)) continue;
     rows.push(result);
     stats[row.phase]++;
@@ -57,8 +62,10 @@ export function cargoDetail(spec,state,id) {
     const {before,after,...facts}=selected;
     editions.push({number:report.number,...facts,was:before.phase,now:after.phase,revision:after.revision});
   }
+  const route=plannedRoute(spec,row);
   return {shipment,position:row,trail:editions,globalRevision:state.revision,
-    legs:shipment.legs.map(key=>spec.legs.get(key))};
+    originalLegs:shipment.legs,route,rerouted:route.some((leg,index)=>leg!==shipment.legs[index]),
+    legs:route.map(key=>spec.legs.get(key))};
 }
 
 export function journal(spec,state,station,limit) {

@@ -43,7 +43,7 @@ test('队列、静态发布和筛选各有明确缓存及内容契约',async t=>
   const all=await fetch(desk.url+'/api/queue');
   const raw=await all.text();
   assert.equal(Buffer.byteLength(raw),Number(all.headers.get('content-length')));
-  assert.equal(JSON.parse(raw).rows.length,97);
+  assert.equal(JSON.parse(raw).rows.length,98);
   assert.equal(all.headers.get('cache-control'),'no-store');
   const selected=await (await fetch(desk.url+'/api/queue?kind=cool&station=cgo')).json();
   assert.deepEqual(selected.rows.map(row=>row.id),['lot-002']);

@@ -88,7 +88,7 @@ export async function exercise(engine,directory,load) {
     active.push(receiver.context);
     assert.equal(receiver.release,service.manifest.id);
     const {page}=receiver;
-    assert.equal(await page.locator('[data-cargo]').count(),extra+7);
+    assert.equal(await page.locator('[data-cargo]').count(),extra+8);
     await page.locator('[data-detail="lot-001"]').click();
     await page.locator('#detail-current[data-phase=waiting]').waitFor();
     await page.locator('#dismiss').click();
@@ -124,7 +124,7 @@ export async function exercise(engine,directory,load) {
     assert.equal(history.events[0].after.phase,'airborne');
     assert.equal(history.events.length,2);
     assert.deepEqual(errors,[]);
-    return {load,mode:service.manifest.mode,browser:engine.version(),rows:extra+7,evidence,
+    return {load,mode:service.manifest.mode,browser:engine.version(),rows:extra+8,evidence,
       api:service.traffic.filter(row=>row.path.startsWith('/api/')),recovered:history.number,
       result:{confirmed:2,laterRejected:rejected.code,downloaded:csv.includes('C10002')}};
   } finally {
@@ -133,4 +133,118 @@ export async function exercise(engine,directory,load) {
     await service.close();
     await rm(work,{recursive:true,force:true});
   }
+}
+
+async function jsonPost(url,path,payload) {
+  const answer=await fetch(url+path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload)});
+  return {status:answer.status,body:await answer.json()};
+}
+
+export async function exerciseReroute(engine,directory,load) {
+  const work=await mkdtemp(join(tmpdir(),'cargo-reroute-'));
+  const filename=join(work,'custody.json');
+  const service=await launch(directory,{filename});
+  const errors=[];
+  let context;
+  const started=[];
+  try {
+    const opened=await openPage(engine,service.url,load,errors);
+    context=opened.context;
+    const {page}=opened;
+    const airborneDraft={station:'cgo',at:60,lines:[{barcode:'C10002',action:'load',reason:''}]};
+    const airbornePreview=await jsonPost(service.url,'/api/preview',airborneDraft);
+    assert.equal(airbornePreview.body.ready,true);
+    const airborneConfirm=await jsonPost(service.url,'/api/confirm',
+      {requestId:'pre-load',draft:airborneDraft,proof:airbornePreview.body.proof});
+    assert.equal(airborneConfirm.status,201);
+
+    const noticePayload={id:'stop-west-21',leg:'west-21',at:150,replacement:'west-22',reason:'operational'};
+    performanceMark(page,'reroute-notice-start');
+    const registered=await jsonPost(service.url,'/api/notices',noticePayload);
+    assert.equal(registered.status,201);
+    const candidateAnswer=await fetch(service.url+'/api/notices/stop-west-21');
+    const candidates=await candidateAnswer.json();
+    const eligible=candidates.candidates.filter(row=>row.eligible).map(row=>row.barcode);
+    assert.ok(eligible.includes('C10003') && eligible.includes('C10006'));
+    const airborneBefore=candidates.airborne;
+    assert.equal(airborneBefore,1);
+
+    await page.locator('#notice-open').click();
+    await page.locator('#side[data-mode="notices"]').waitFor();
+    await page.locator('[data-notice="stop-west-21"]').waitFor();
+    await page.locator('[data-candidates="stop-west-21"]').click();
+    await page.locator('#notice-candidates table, [data-notice] table').first().waitFor();
+    await page.locator('#dismiss').click();
+
+    const mixed=await jsonPost(service.url,'/api/preview',
+      {station:'cgo',at:155,lines:[
+        {barcode:'C10003',action:'reroute',reason:'stop-west-21'},
+        {barcode:'C10002',action:'reroute',reason:'stop-west-21'}]});
+    assert.equal(mixed.status,200);
+    assert.equal(mixed.body.ready,false);
+    assert.deepEqual(mixed.body.failures.map(item=>item.code),['PHASE']);
+    assert.equal(mixed.body.events.length,1);
+
+    const draft={station:'cgo',at:155,lines:eligible.slice(0,2).map(barcode=>
+      ({barcode,action:'reroute',reason:'stop-west-21'}))};
+    const preview=await jsonPost(service.url,'/api/preview',draft);
+    assert.equal(preview.body.ready,true);
+    const confirm=await jsonPost(service.url,'/api/confirm',
+      {requestId:'browser-reroute',draft,proof:preview.body.proof});
+    assert.equal(confirm.status,201);
+    assert.equal(confirm.body.events.length,2);
+    performanceMark(page,'reroute-confirm-ready');
+
+    const retry=await jsonPost(service.url,'/api/confirm',
+      {requestId:'browser-reroute',draft,proof:preview.body.proof});
+    assert.equal(retry.body.repeated,true);
+    assert.equal(retry.body.number,confirm.body.number);
+
+    await page.locator('#scan-open').click();
+    await page.locator('#side[data-mode="work"]').waitFor();
+    await page.locator('#work-action').selectOption('reroute');
+    await page.locator('#work-notice').selectOption('stop-west-21');
+    await page.locator('#notice-candidates table').waitFor();
+    const candidateText=await page.locator('#notice-candidates').textContent();
+    assert.match(candidateText,/可改派|在途/);
+    await page.locator('#dismiss').click();
+
+    const queue=await (await fetch(service.url+'/api/queue')).json();
+    const queueRaw=JSON.stringify(queue);
+    assert.ok(!queueRaw.includes('stop-west-21') && !queueRaw.includes('originalLeg'));
+    const detail=await (await fetch(service.url+'/api/cargo/lot-003')).json();
+    assert.equal(detail.rerouted,true);
+    assert.deepEqual(detail.route,['west-22']);
+    const airborneDetail=await (await fetch(service.url+'/api/cargo/lot-002')).json();
+    assert.equal(airborneDetail.position.phase,'airborne');
+    assert.equal(airborneDetail.rerouted,false);
+    const restored2=await launch(directory,{filename});
+    started.push(restored2);
+    const back=await (await fetch(restored2.url+'/api/notices')).json();
+    assert.equal(back[0].id,'stop-west-21');
+    const receipt=await (await fetch(restored2.url+'/api/custody/'+confirm.body.number)).json();
+    assert.equal(receipt.events[0].notice,'stop-west-21');
+    assert.deepEqual(errors,[]);
+    const timing=await page.evaluate(()=>{
+      const marks=performance.getEntriesByType('mark').filter(m=>m.name.startsWith('reroute-'));
+      return Object.fromEntries(marks.map(m=>[m.name,m.startTime]));
+    });
+    return {load,mode:service.manifest.mode,browser:engine.version(),
+      api:service.traffic.filter(row=>row.path.startsWith('/api/')),
+      result:{eligible:eligible.length,airborneBefore,receipt:confirm.body.number,
+        rejectedMixed:mixed.body.failures[0].code,queueLean:!queueRaw.includes('originalLeg')},
+      timing,
+      bytes:service.traffic.filter(row=>row.path.startsWith('/api/notices'))
+        .reduce((sum,row)=>sum+row.bytes,0)};
+  } finally {
+    for (const item of started) await item.close();
+    await context?.close();
+    await service.close();
+    await rm(work,{recursive:true,force:true});
+  }
+}
+
+function performanceMark(page,name) {
+  return page.evaluate(mark=>performance.mark(mark),name);
 }
